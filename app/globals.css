@@ -1,12 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-accent: #b76e79;
-  --color-accent-deep: #9d5560;
-  --color-accent-soft: #f6ebed;
-  --color-ink: #1c1917;
-  --color-paper: #fafaf9;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  --color-blush: #fff6f9;
+  --color-pink: #f06ca0;
+  --color-pink-deep: #e2498c;
+  --color-pink-hot: #f4407f;
+  --color-pink-soft: #fdeef4;
+  --color-pink-line: #f9d9e6;
+  --color-gold: #f3e3a9;
+  --color-ink: #53414c;
+  --color-muted: #a08e99;
+  --font-sans: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
 }
 
 html {
@@ -16,14 +20,14 @@ html {
 }
 
 body {
-  background-color: var(--color-paper);
+  background-color: var(--color-blush);
   color: var(--color-ink);
   font-feature-settings: "palt";
 }
 
 ::selection {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-deep);
+  background: var(--color-pink-soft);
+  color: var(--color-pink-deep);
 }
 
 @keyframes fade-up {
@@ -46,6 +50,20 @@ body {
   }
 }
 
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes grow-bar {
   from {
     transform: scaleX(0);
@@ -61,6 +79,10 @@ body {
 
 .animate-fade-in {
   animation: fade-in 0.6s ease both;
+}
+
+.animate-pop-in {
+  animation: pop-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-grow-bar {
@@ -79,4 +101,7 @@ body {
 }
 .delay-300 {
   animation-delay: 300ms;
+}
+.delay-375 {
+  animation-delay: 375ms;
 }

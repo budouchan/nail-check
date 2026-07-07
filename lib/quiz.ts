@@ -1,160 +1,179 @@
-export type Category = "healthy" | "dry" | "brittle" | "aging";
-
 export type Option = {
   label: string;
-  category: Category;
+  emoji: string;
+  points: number;
 };
 
 export type Question = {
   id: number;
   title: string;
-  subtitle?: string;
+  note?: string;
   options: Option[];
 };
 
 export const QUESTIONS: Question[] = [
   {
     id: 1,
-    title: "爪の先端は、どんな状態ですか？",
-    subtitle: "指先をよく見て、いちばん近いものを選んでください",
+    title: "年齢を教えてください",
     options: [
-      { label: "なめらかで、自然なツヤがある", category: "healthy" },
-      { label: "白っぽく乾いて見える", category: "dry" },
-      { label: "二枚爪になったり、欠けやすい", category: "brittle" },
-      { label: "縦筋が目立ってきた", category: "aging" },
+      { label: "60代", emoji: "🧓", points: 0 },
+      { label: "70代", emoji: "🧓", points: 1 },
+      { label: "80代", emoji: "🧓", points: 1 },
+      { label: "90代以上", emoji: "🧓", points: 2 },
     ],
   },
   {
     id: 2,
-    title: "甘皮まわりの状態は？",
+    title: "どのくらいの頻度で爪を切っていますか？",
     options: [
-      { label: "きれいに整っている", category: "healthy" },
-      { label: "ささくれができやすい", category: "dry" },
-      { label: "めくれたり、切れやすい", category: "brittle" },
-      { label: "硬くなって、ハリがない", category: "aging" },
+      { label: "2週間に1回", emoji: "✂️", points: 0 },
+      { label: "1ヶ月に1回", emoji: "📅", points: 0 },
+      { label: "数ヶ月に1回", emoji: "😅", points: 1 },
+      { label: "ほとんど切れていない", emoji: "😨", points: 2 },
     ],
   },
   {
     id: 3,
-    title: "水仕事や手洗いの頻度は？",
+    title: "ご自身（またはご家族）で爪を切ることはできますか？",
     options: [
-      { label: "少なめ。手袋も使っている", category: "healthy" },
-      { label: "多い。洗ったあと手がつっぱる", category: "dry" },
-      { label: "多く、洗剤を素手で扱うことも", category: "brittle" },
-      { label: "ふつうだが、手荒れが治りにくい", category: "aging" },
+      { label: "問題なくできる", emoji: "👍", points: 0 },
+      { label: "少し難しい", emoji: "😐", points: 1 },
+      { label: "全くできない", emoji: "😖", points: 2 },
     ],
   },
   {
     id: 4,
-    title: "ジェルネイルやマニキュアの頻度は？",
+    title: "爪が「割れやすい」と感じますか？",
     options: [
-      { label: "ほとんどしない／オフも丁寧", category: "healthy" },
-      { label: "たまにする。除光液を使うと乾燥が気になる", category: "dry" },
-      { label: "常にしている。オフのあと爪が薄い気がする", category: "brittle" },
-      { label: "昔からずっとしていて、最近爪の変化を感じる", category: "aging" },
+      { label: "はい", emoji: "😅", points: 2 },
+      { label: "いいえ", emoji: "😊", points: 0 },
     ],
   },
   {
     id: 5,
-    title: "最近の生活リズムは？",
-    subtitle: "爪は食事と睡眠の状態を映す鏡です",
+    title: "爪の「色」に変化はありますか？",
     options: [
-      { label: "睡眠も食事も、わりと整っている", category: "healthy" },
-      { label: "水分をあまり摂らない日が多い", category: "dry" },
-      { label: "食事が偏りがち。ダイエット中", category: "brittle" },
-      { label: "睡眠不足ぎみで、疲れが抜けない", category: "aging" },
+      { label: "透明・ピンク色（正常）", emoji: "💅", points: 0 },
+      { label: "白・黄色っぽくなっている", emoji: "🟡", points: 1 },
+      { label: "茶・黒っぽくなっている", emoji: "🟤", points: 2 },
+    ],
+  },
+  {
+    id: 6,
+    title: "爪が「厚くなっている」と感じますか？",
+    options: [
+      { label: "ふつう", emoji: "👌", points: 0 },
+      { label: "少し厚くなっている", emoji: "😅", points: 1 },
+      { label: "かなり分厚い（普通の爪切りでは切れない）", emoji: "😨", points: 2 },
+    ],
+  },
+  {
+    id: 7,
+    title: "「巻き爪」になっていますか？",
+    note: "（爪が丸まって両端が皮膚に食い込んでいる）",
+    options: [
+      { label: "はい", emoji: "😖", points: 2 },
+      { label: "いいえ", emoji: "😊", points: 0 },
+    ],
+  },
+  {
+    id: 8,
+    title: "「巻き込み爪」になっていますか？",
+    note: "（爪が皮膚に食い込んで炎症や腫れがある）",
+    options: [
+      { label: "はい", emoji: "😖", points: 3 },
+      { label: "いいえ", emoji: "😊", points: 0 },
+    ],
+  },
+  {
+    id: 9,
+    title: "爪に「痛み」はありますか？",
+    options: [
+      { label: "いいえ（元気に歩いている）", emoji: "😄", points: 0 },
+      { label: "たまに痛がる", emoji: "😐", points: 2 },
+      { label: "痛くて歩きたがらない", emoji: "😖", points: 3 },
+    ],
+  },
+  {
+    id: 10,
+    title: "現在、病院に通う頻度はどのくらいですか？",
+    options: [
+      { label: "通っていない", emoji: "🏠", points: 0 },
+      { label: "月に数回", emoji: "🏥", points: 1 },
+      { label: "毎週通っている", emoji: "🚑", points: 1 },
     ],
   },
 ];
 
+export const MAX_POINTS = QUESTIONS.reduce(
+  (sum, q) => sum + Math.max(...q.options.map((o) => o.points)),
+  0
+);
+
+export type Severity = "low" | "mid" | "high";
+
 export type ResultType = {
-  category: Category;
+  severity: Severity;
+  emoji: string;
+  label: string;
   name: string;
-  tagline: string;
   description: string;
-  advice: string[];
+  advice: { emoji: string; text: string }[];
 };
 
-export const RESULTS: Record<Category, ResultType> = {
-  healthy: {
-    category: "healthy",
-    name: "健康キープタイプ",
-    tagline: "いまのケアが、ちゃんと届いています",
+export const RESULTS: Record<Severity, ResultType> = {
+  low: {
+    severity: "low",
+    emoji: "😊",
+    label: "安心レベル",
+    name: "いまは大きなトラブルなし",
     description:
-      "爪の状態はとても良好です。うるおいとツヤがあり、生活リズムも爪に優しい状態。この調子を保つことが、5年後・10年後の美しい指先につながります。",
+      "おばあちゃんの爪は、いまのところ良い状態です。このまま「切る・保湿する・観察する」の習慣を続けることが、転倒予防にもつながります。",
     advice: [
-      "ハンドクリームは手だけでなく爪先まで塗り込む習慣を続ける",
-      "月に一度は爪の形と甘皮を整えるセルフメンテナンスを",
-      "季節の変わり目は乾燥しやすいので、ネイルオイルをプラス",
+      { emoji: "✂️", text: "2週間〜1ヶ月に1回のペースで、爪を切る習慣を続けましょう" },
+      { emoji: "🧴", text: "お風呂上がりに、爪まわりの保湿（クリームやオイル）を" },
+      { emoji: "👀", text: "月に1回は爪の色・厚さ・形の変化をチェックしましょう" },
     ],
   },
-  dry: {
-    category: "dry",
-    name: "うるおい不足タイプ",
-    tagline: "爪が「水分と油分」を欲しがっています",
+  mid: {
+    severity: "mid",
+    emoji: "🌼",
+    label: "注意レベル",
+    name: "気になるサインがあります",
     description:
-      "爪や指先の乾燥サインが出ています。爪は皮膚の一部。水分と油分が不足すると、白っぽさ・ささくれ・ツヤのなさとなって現れます。保湿を最優先にしましょう。",
+      "爪のトラブルが始まっているサインが見られます。放置すると巻き爪や痛みにつながることも。切り方とケアを見直して、変化を記録しておきましょう。",
     advice: [
-      "1日3回、ネイルオイルやバームを甘皮まわりに塗る",
-      "手を洗ったら、その都度ハンドクリームで油分を補う",
-      "除光液はアセトンフリーのものに切り替える",
+      { emoji: "✂️", text: "深爪を避けて、爪の先を四角め（スクエアオフ）に切りましょう" },
+      { emoji: "🧴", text: "毎日の保湿で、爪の割れ・乾燥を防ぎましょう" },
+      { emoji: "📷", text: "気になる部分は写真で記録し、変化があれば専門家へ相談を" },
     ],
   },
-  brittle: {
-    category: "brittle",
-    name: "ダメージケアタイプ",
-    tagline: "まずは「補強と休息」を",
+  high: {
+    severity: "high",
+    emoji: "🚨",
+    label: "相談レベル",
+    name: "早めに専門家へ相談を",
     description:
-      "二枚爪や欠けなど、爪が弱っているサインが見られます。外からのダメージ（水仕事・オフの負担）と、内側の栄養不足が重なっている可能性も。爪を休ませながら立て直しましょう。",
+      "痛みや変形など、放置すると歩行困難や転倒のリスクにつながるサインが出ています。無理にご自宅で切ろうとせず、早めに専門家に相談しましょう。",
     advice: [
-      "水仕事はゴム手袋で。爪先を道具代わりに使わない",
-      "ジェルやマニキュアは一度お休みして、補強ベースコートに",
-      "タンパク質・ビタミン・亜鉛など、爪を作る栄養を意識する",
-    ],
-  },
-  aging: {
-    category: "aging",
-    name: "エイジングサインタイプ",
-    tagline: "縦筋は、ケアを変えるタイミングのお知らせ",
-    description:
-      "縦筋やハリの低下など、年齢や疲れによる変化のサインが出ています。焦る必要はありません。保湿と血行ケア、そして睡眠の質を上げることで、爪は必ず応えてくれます。",
-    advice: [
-      "ネイルオイルを塗るとき、指先を1本ずつマッサージして血行促進",
-      "縦筋はバッファーで磨きすぎない。保湿でなめらかに整える",
-      "睡眠時間の確保と、鉄分・ビオチンを含む食事を意識する",
+      { emoji: "🙅", text: "厚い爪・巻き爪を無理に自分で切るのはやめましょう" },
+      { emoji: "👩‍⚕️", text: "フットケア外来・皮膚科・介護美容の専門家に相談を" },
+      { emoji: "🚶", text: "歩き方や外出の頻度に変化がないか、見守りましょう" },
     ],
   },
 };
 
-export const CATEGORY_LABELS: Record<Category, string> = {
-  healthy: "健康",
-  dry: "乾燥",
-  brittle: "ダメージ",
-  aging: "エイジング",
-};
+/** 結果に応じた無料相談への導線（公開時に実際の相談先URLへ差し替えてください） */
+export const CONSULT_URL = "#";
 
-/** 同点時はケアの緊急度が高い順に採用する */
-const PRIORITY: Category[] = ["brittle", "dry", "aging", "healthy"];
-
-export function computeResult(answers: Category[]): {
+export function computeResult(totalPoints: number): {
   result: ResultType;
-  counts: Record<Category, number>;
-  score: number;
+  ratio: number;
 } {
-  const counts: Record<Category, number> = {
-    healthy: 0,
-    dry: 0,
-    brittle: 0,
-    aging: 0,
+  const severity: Severity =
+    totalPoints <= 5 ? "low" : totalPoints <= 12 ? "mid" : "high";
+  return {
+    result: RESULTS[severity],
+    ratio: Math.min(totalPoints / MAX_POINTS, 1),
   };
-  for (const a of answers) counts[a] += 1;
-
-  const winner = PRIORITY.reduce((best, c) =>
-    counts[c] > counts[best] ? c : best
-  );
-
-  // 健康な回答の割合をベースに 40〜100 点のスコアへ変換
-  const score = Math.round(40 + (counts.healthy / answers.length) * 60);
-
-  return { result: RESULTS[winner], counts, score };
 }
