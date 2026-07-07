@@ -1,7 +1,9 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
-import { computeResult, CONSULT_URL, QUESTIONS } from "@/lib/quiz";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { QUESTIONS } from "@/lib/questions";
+import { computeResult, CONSULT_URL } from "@/lib/result";
+import { trackEvent } from "@/lib/analytics";
 
 type Phase = "intro" | "quiz" | "result";
 
@@ -19,6 +21,7 @@ export default function Home() {
     setStep(0);
     setSelected(null);
     setPhase("quiz");
+    trackEvent("quiz_start");
   }, []);
 
   const choose = useCallback(
@@ -49,6 +52,16 @@ export default function Home() {
     const totalPoints = answers.reduce((sum, p) => sum + p, 0);
     return computeResult(totalPoints);
   }, [phase, answers]);
+
+  useEffect(() => {
+    if (!outcome) return;
+    trackEvent("quiz_complete", {
+      severity: outcome.result.severity,
+      total_points: answers.reduce((sum, p) => sum + p, 0),
+    });
+    // 結果が確定した1回だけ送信する
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -305,6 +318,7 @@ function Result({
 
         <a
           href={CONSULT_URL}
+          onClick={() => trackEvent("consult_click", { severity })}
           className="group mt-7 block w-full rounded-2xl bg-gradient-to-r from-[#f79cc1] to-pink-hot px-6 py-4.5 text-center text-[16px] font-bold tracking-wide text-white shadow-[0_10px_28px_rgba(244,64,127,0.32)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(244,64,127,0.4)] active:translate-y-0 active:scale-[0.98]"
         >
           専門家に無料相談する{" "}
